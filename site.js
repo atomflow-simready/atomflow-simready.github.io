@@ -1,6 +1,6 @@
 
 const times={"microwave": [2.1, 2.8, 4.8, 6.2], "breaker": [0.083333, 2.4, 4.716667, 7.033333], "wash": [0.05, 0.77, 1.32, 2.03], "skirt": [0.08, 1.8, 2.15, 2.5], "top": [0.08, 1.42, 1.76, 2.25], "foil": [0.54, 0.78, 1.09, 1.4]}
-const $=s=>document.querySelector(s),v=$('video'),dlg=$('dialog')
+const $=s=>document.querySelector(s),v=$('dialog video'),dlg=$('dialog')
 let zh=location.search.includes('lang=zh'),filter=0,active=0,mode=0
 const t=(a,b)=>zh?b:a
 const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
@@ -15,7 +15,7 @@ const data=()=>[
 ['foil',2,t('Aluminum foil bowl','锡纸碗'),t('Examine bending and permanent creases as the thin foil wall buckles.','查看薄壁铝箔受压弯折、屈曲及形成永久折痕的过程。')]]
 const types=()=>[t('All samples','全部样例'),t('Articulated','铰接物体'),t('Deformable','柔性物体')]
 function cards(){
-$('#filters').innerHTML=types().map((x,i)=>`<button aria-pressed="${filter===i}" onclick="filter=${i};cards()">${x}</button>`).join('')
+$('#filters').innerHTML=types().map((x,i)=>`<button aria-pressed="${filter===i}" onclick="filter=${i};cards();$('#filters').children[filter].focus({preventScroll:true})">${x}</button>`).join('')
 const duration=[['0:08','0:31'],['0:14','0:14'],['0:02','0:14'],['0:04','0:14'],['0:04','0:14'],['0:02','0:14']]
 $('#list').innerHTML=data().map(([id,k,name,body],i)=>{
  if(filter && filter!==k)return ''
@@ -46,12 +46,14 @@ const applications=zh?[
 const usesIcons=['M4 7h16v13H4zM12 3v4M8 12v2m8-2v2M1 11v5m22-5v5','M3 13l6 6L21 5M3 5h6M21 19h-6','M2 6h5m4 0h11M2 18h11m4 0h5M7 4h4v4H7zM13 16h4v4h-4z','M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5','M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2','M2 6h5l2-3h6l2 3h5v14H2zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0']
 $('#site').innerHTML=`<header><div class="wrap flex">${logo}<nav><a href="#home">${t('Overview','概览')}</a><a href="#samples">${samples}</a><a href="#uses">${uses}</a></nav>
 <div class="tools"><button onclick="switchLang()">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3')} ${t('中文','English')}</button></div></div></header>
-<div id="home" class="hero"><div class="visual"></div><div class="wrap">
+<div id="home" class="hero"><div class="wrap">
 <div class="copy"><div class="eyebrow">${t('Robotics  /  Embodied AI','机器人  /  具身智能')}</div>
 <h1>SimReady<br><span>${t('Assets','仿真资产')}</span></h1>
 <p>${t('Explore USD assets for robotic manipulation. See how hinges move, fabrics fold and packaging deforms under pressure.','面向机器人操作的 USD 仿真资产。观察铰链开合、织物折叠与包装受压时的形变。')}</p>
-<div class="actions"><a href="#samples" class="btn">${t('Explore assets','浏览资产')}${arrow}</a><button class="watch" onclick="show(0,0)">${play}${t('Watch simulation','观看仿真')}</button></div></div>
-<div class="credit">Franka Emika · ${t("Cropped photo","实拍裁切")} &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Franka_Emika3.jpg" target="_blank" rel="noopener">Ims ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+<div class="actions"><a href="#samples" class="btn">${t('Explore assets','浏览资产')}${arrow}</a><button class="watch" onclick="show(3,0)">${play}${t('Watch cloth simulation','观看织物仿真')}</button></div></div>
+<figure class="demo">
+<div class="cinema"><img fetchpriority="high" src="media/garment.webp" alt="${t('Two robotic arms lifting a cotton T-shirt by its shoulders','双机械臂夹住棉质 T 恤的肩部并提起衣物')}"></div>
+<figcaption><span>${t('Dual-arm garment manipulation','双臂协同抓取衣物')}</span><span>${t('AI-generated illustration','AI 生成示意图')}</span></figcaption></figure>
 </div></div>
 <main><section id="samples" class="wrap"><div class="flex heading"><div><div class="eyebrow">${t('Asset demos','资产演示')}</div><h2>${t('Assets in motion','仿真样例')}</h2></div><div class="tabs" id="filters"></div></div><div id="list"></div></section>
 <section id="uses"><div class="wrap"><div class="eyebrow">${uses}</div><h2>${t('Robotics workflows','机器人仿真应用')}</h2>

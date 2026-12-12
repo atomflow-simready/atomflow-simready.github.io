@@ -18,7 +18,7 @@ header .tools{border-left:1px solid var(--line);padding-left:30px;font-size:14px
 svg{width:19px;height:19px}
 h1,h2,h3,p{margin:0}
 .hero{background:#060e20;color:white;position:relative;overflow:hidden}
-.visual{position:absolute;right:0;top:0;width:61%;height:100%;background:linear-gradient(90deg,#060e20,transparent 37%),linear-gradient(0deg,#040b1eab,transparent 30%),url(media/franka.jpg) center 56%/cover no-repeat}
+
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 31% 130%,#163d8f,transparent 48%)}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#a3b9ff10 1px,transparent 1px),linear-gradient(90deg,#a3b9ff10 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(100deg,#000,transparent 68%)}
 .hero .wrap{position:relative;z-index:1;min-height:clamp(480px,39vw,630px);display:flex;align-items:center}
@@ -34,9 +34,7 @@ h1 span{color:#80adff}
 .btn{background:#215eff;color:white;border-radius:6px;padding:14px 21px;gap:22px}
 .btn:hover{background:#477aff;color:white}
 .watch svg{border:1px solid #ffffff91;padding:6px;width:30px;height:30px;border-radius:50%}
-.watch:hover,.credit a:hover{color:#a2c8ff}
-.credit{position:absolute;right:0;bottom:16px;text-transform:none;letter-spacing:0;font-size:10px;color:white;text-shadow:0 1px 4px black}
-.credit a{text-decoration:underline;text-underline-offset:3px}
+.watch:hover{color:#a2c8ff}
 section{padding:62px 0}
 h2{font-size:clamp(34px,3.3vw,52px);line-height:1.15;letter-spacing:-.05em;margin-top:11px;font-weight:600}
 .tabs{background:#eff2f8;border:1px solid #e5eaf3;padding:4px;border-radius:8px;gap:3px}
@@ -69,7 +67,7 @@ dialog{width:min(94vw,1080px);max-height:95dvh;padding:18px 22px;color:white;bac
 dialog::backdrop{background:#030713d6;backdrop-filter:blur(8px)}
 dialog h3{margin:0}
 #close{font-size:28px;line-height:1;width:36px}
-video{width:100%;height:min(53vh,50vw);background:#030914;display:block;margin:16px 0;border-radius:6px}
+dialog video{width:100%;height:min(53vh,50vw);background:#030914;display:block;margin:16px 0;border-radius:6px}
 dialog .tabs,select{background:#1a2943;color:white;border:0;border-radius:6px}
 dialog .tabs button{color:#cad4ef}
 dialog .tabs [aria-pressed=true]{background:#225aff;color:white}
@@ -87,7 +85,7 @@ select{padding:7px}
 @media(max-width:760px){
 header .wrap{height:62px}.brand{width:123px}nav{display:none}header .tools{border:none;padding:0}
 .hero .wrap{align-items:flex-start;min-height:0;padding-bottom:66vw}.copy{padding:35px 0 0;width:100%}
-.visual{width:100%;top:auto;bottom:0;height:76vw;background:linear-gradient(#060e20,transparent 30%,transparent 70%,#030915dc),url(media/franka.jpg) center 53%/cover}
+
 .hero:before{display:none}.hero:after{mask-image:linear-gradient(#000,transparent 60%)}
 h1{font-size:clamp(49px,11vw,74px);margin:16px 0}h1 br{display:none}h1 span:before{content:' '}.copy p{font-size:15px;width:100%}.actions{margin-top:20px}.credit{font-size:9px;bottom:10px}
 section{padding:38px 0}.grid,.sample{grid-template-columns:1fr}.sample{gap:12px}.sample>div{margin-bottom:6px}.grid article{padding:23px}
@@ -96,8 +94,37 @@ section{padding:38px 0}.grid,.sample{grid-template-columns:1fr}.sample{gap:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}
 h1{letter-spacing:-.04em}
 h1 span{white-space:nowrap}
-.visual{background-position:center,center,center 65%;mask-image:linear-gradient(90deg,transparent,#000 34%);filter:brightness(1.13)}
-.visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#06163773,transparent 75%),linear-gradient(0deg,#041336aa,transparent 24%)}
+
+
 .hero:before{background:radial-gradient(ellipse at 35% 120%,#153a86,transparent 45%)}
-@media(min-width:761px){.visual{width:59%;background-position:center,center,center 68%}.visual:before{content:"";position:absolute;width:22%;aspect-ratio:.84;left:38.5%;top:66%;transform:translateY(-35%);z-index:1;background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom,linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom;background-repeat:no-repeat;background-size:12% 1px,12% 1px,12% 1px,12% 1px,1px 12%,1px 12%,1px 12%,1px 12%;opacity:.7}}
-@media(max-width:760px){.visual{mask-image:linear-gradient(transparent,#000 32%);background-position:center,center 67%}.hero:before{display:none}h1 br{display:block}h1 span:before{content:none}.hero .wrap{padding-bottom:72vw}.credit{font-size:9px}.visual:after{background:linear-gradient(0deg,#03091ecc,transparent 22%)}}
+@media(max-width:760px){.hero:before{display:none}h1 br{display:block}h1 span:before{content:none}.hero .wrap{padding-bottom:72vw}.credit{font-size:9px}}
+
+.hero .wrap{display:grid;grid-template-columns:39% 57%;gap:4%;padding:52px 0}
+.copy{width:100%;padding:0}
+.copy p{width:100%;max-width:430px}
+h1{font-size:clamp(54px,6vw,95px)}
+.demo{margin:0;min-width:0;position:relative}
+.cinema{position:relative;border-radius:24px;overflow:hidden;border:1px solid #ffffff35;box-shadow:0 20px 64px #0004;background:#111a2a}
+.cinema img{display:block;width:100%;height:auto}
+figcaption{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;color:#b4c2dd;font-size:12px;padding:14px 4px 0}
+figcaption span:first-child{color:#eff5ff;font-weight:500;font-size:13px}
+figcaption span:first-child:before{content:"";display:inline-block;width:7px;height:7px;background:#75afff;border-radius:50%;margin-right:9px;box-shadow:0 0 12px #338aff}
+.actions{flex-wrap:wrap;gap:14px 20px;font-size:14px}
+.btn,.tabs,.tabs button,select,.watch{border-radius:999px}
+.btn,.tabs button,.thumb i,.watch{transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.tabs{padding:5px}
+.tabs button{padding:9px 20px}
+.tabs button:not([aria-pressed=true]):hover{background:#ffffffac}
+.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{background:#1955ed;color:white;box-shadow:0 3px 10px #174cce38}
+.tabs button:active{transform:scale(.96)}
+.tabs button:focus:not(:focus-visible){outline:0}
+.thumb,dialog video{border-radius:18px}
+.thumb:hover i{transform:scale(1.09)}
+#frames img,#frames button{border-radius:10px}
+dialog,.grid{border-radius:22px}
+dialog .tabs button:not([aria-pressed=true]):hover{background:#334663;color:white}
+select{padding:8px 12px}
+@media(max-width:1100px){.actions{font-size:13px;gap:14px}.btn{padding:12px 16px;gap:8px}.watch{gap:6px}.hero .wrap{grid-template-columns:42% 55%;gap:3%}}
+@media(max-width:900px){.hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:36px 0}.copy p{max-width:560px}.copy h1 br{display:none}.copy h1 span:before{content:" "}.copy h1{font-size:clamp(36px,9vw,66px)}.cinema{border-radius:18px}.actions{margin-top:18px}.tabs button{padding:8px 12px;font-size:13px}figcaption{padding-top:10px;font-size:11px}figcaption span:first-child{font-size:12px}}
+@media(max-width:370px){.tabs button{padding:7px 8px}.actions{font-size:12px;gap:10px}.btn{padding:11px 13px}}
