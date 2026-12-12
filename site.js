@@ -5,7 +5,7 @@ let zh=location.search.includes('lang=zh'),filter=0,active=0,mode=0
 const t=(a,b)=>zh?b:a
 const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
 const arrow=icon('M4 12h16m-7-7 7 7-7 7'),play='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>'
-const logo='<a class="brand" href="#home"><svg viewBox="0 0 36 36" fill="none" stroke="#13a683" stroke-width="3.4" stroke-linejoin="round"><path d="M2 11 18 3l16 8-16 8zM2 18l16 8 16-8M2 25l16 8 16-8"/></svg>AtomFlow</a>'
+const logo='<a class="brand" href="#home" aria-label="AtomFlow"><img src="media/atomflow.jpg" alt="AtomFlow"></a>' 
 const data=()=>[
 ['microwave',1,t('Microwave oven','微波炉'),t('Watch the door swing open and latch magnetically as it closes. Four joint parameter sets.','观察炉门开启与闭合时的磁吸效果，含 4 组关节参数。')],
 ['breaker',1,t('Residual-current device','漏电保护器'),t('Inspect switch rotation and button travel under nonlinear damping. Three joint parameter sets.','查看非线性阻尼下的开关转动与按键行程，含 3 组关节参数。')],
@@ -21,9 +21,9 @@ $('#list').innerHTML=data().map(([id,k,name,body],i)=>{
  if(filter && filter!==k)return ''
  const preview=m=>{
   const label=m?t('Appearance','外观渲染'):t('Simulation','物理仿真')
-  return `<button class="thumb" aria-label="${name} · ${label}" onclick="show(${i},${m})"><img loading="${i?'lazy':'eager'}" src="media/${id}-${m?'render':'sim'}.jpg" alt=""><span>${play}${label}</span><b>${duration[i][m]}</b></button>`
+  return `<button class="thumb" aria-label="${name} · ${label}" onclick="show(${i},${m})"><img loading="${i?'lazy':'eager'}" src="media/${id}-${m?'render':'sim'}.jpg" alt=""><span><i>${play}</i>${label}</span><b>${duration[i][m]}</b></button>`
  }
- return `<article class="sample"><div><small>${types()[k]}</small><h3>${name}</h3><p>${body}</p></div>${preview(1)}${preview(0)}</article>`
+ return `<article class="sample"><div><small>0${i+1} &nbsp;/&nbsp; ${types()[k]}</small><h3>${name}</h3><p>${body}</p></div>${preview(1)}${preview(0)}</article>`
 }).join('')
 }
 function draw(){
@@ -43,10 +43,21 @@ const applications=zh?[
 ['Material rendering','Inspect fabric, plastic and metal surfaces under different lighting and camera angles using material bindings and textures.'],
 ['Replay and debugging','For assets with replay inputs, reapply forces, pins or joint commands to isolate the effects of a solver or controller change.'],
 ['Synthetic data generation','Configure cameras in a compatible engine to capture RGB images, depth maps and segmentation masks with supported sensors and annotators.']]
-$('#site').innerHTML=`<header><div class="wrap flex">${logo}<nav><a href="#samples">${samples}</a></nav><div class="tools"><button onclick="switchLang()">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3')} ${t('中文','English')}</button><a class="btn" href="#uses">${t("Capabilities","功能介绍")}${icon('M5 19 19 5M6 5h13v13')}</a></div></div></header>
-<div id="home" class="hero"><div class="wrap"><div class="copy"><div class="eyebrow">${t('Robotics  /  Embodied AI','机器人  /  具身智能')}</div><h1>${t('SimReady <span>Assets</span>','SimReady <span>仿真资产</span>')}</h1><p>${t('See how articulated and deformable objects move under force. Compare rendered USD assets with their behavior in a physics simulator.','对照 USD 资产的外观渲染与物理仿真，观察关节运动、包装受压和织物折叠的过程。')}</p><a href="#samples" class="btn">${t('Explore assets','浏览仿真样例')}${arrow}</a></div><div class="art" aria-hidden="true"></div></div></div>
-<main><section id="samples"><div class="flex heading"><div><div class="eyebrow">${t('Video demonstrations','视频演示')}</div><h2>${t('Assets in motion','仿真样例')}</h2></div><div class="tabs" id="filters"></div></div><div id="list"></div></section>
-<section id="uses"><div class="eyebrow">${uses}</div><h2>${t('Robotics workflows','机器人仿真应用')}</h2><div class="grid">${applications.map(([a,b],i)=>`<article><small>0${i+1}</small><h3>${a}</h3><p>${b}</p></article>`).join('')}</div><p class="note">${t('Engine integration requires compatible USD import, physics solvers and task configuration.','使用时需在仿真引擎中配置兼容的 USD 导入流程、物理求解器和任务环境。')}</p></section></main><footer><div class="wrap flex">${logo}<a href="#home">${t('Back to top','回到顶部')} ↑</a></div></footer>`
+const usesIcons=['M4 7h16v13H4zM12 3v4M8 12v2m8-2v2M1 11v5m22-5v5','M3 13l6 6L21 5M3 5h6M21 19h-6','M2 6h5m4 0h11M2 18h11m4 0h5M7 4h4v4H7zM13 16h4v4h-4z','M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5','M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2','M2 6h5l2-3h6l2 3h5v14H2zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0']
+$('#site').innerHTML=`<header><div class="wrap flex">${logo}<nav><a href="#home">${t('Overview','概览')}</a><a href="#samples">${samples}</a><a href="#uses">${uses}</a></nav>
+<div class="tools"><button onclick="switchLang()">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3')} ${t('中文','English')}</button></div></div></header>
+<div id="home" class="hero"><div class="visual"></div><div class="wrap">
+<div class="copy"><div class="eyebrow">${t('Robotics  /  Embodied AI','机器人  /  具身智能')}</div>
+<h1>SimReady<br><span>${t('Assets','仿真资产')}</span></h1>
+<p>${t('Explore USD assets for robotic manipulation. See how hinges move, fabrics fold and packaging deforms under pressure.','面向机器人操作的 USD 仿真资产。观察铰链开合、织物折叠与包装受压时的形变。')}</p>
+<div class="actions"><a href="#samples" class="btn">${t('Explore assets','浏览资产')}${arrow}</a><button class="watch" onclick="show(0,0)">${play}${t('Watch simulation','观看仿真')}</button></div></div>
+<div class="credit">Franka Emika · ${t("Cropped photo","实拍裁切")} &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Franka_Emika3.jpg" target="_blank" rel="noopener">Ims ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+</div></div>
+<main><section id="samples" class="wrap"><div class="flex heading"><div><div class="eyebrow">${t('Asset demos','资产演示')}</div><h2>${t('Assets in motion','仿真样例')}</h2></div><div class="tabs" id="filters"></div></div><div id="list"></div></section>
+<section id="uses"><div class="wrap"><div class="eyebrow">${uses}</div><h2>${t('Robotics workflows','机器人仿真应用')}</h2>
+<div class="grid">${applications.map(([a,b],i)=>`<article>${icon(usesIcons[i])}<h3>${a}</h3><p>${b}</p></article>`).join('')}</div>
+<p class="note">${t('Simulation requires compatible USD import, physics solvers and task configuration.','使用时需在仿真引擎中配置兼容的 USD 导入流程、物理求解器和任务环境。')}</p></div></section></main>
+<footer><div class="wrap flex">${logo}<a href="#home">${t('Back to top','回到顶部')} ↑</a></div></footer>`
 cards()
 }
 function switchLang(){let anchor=['uses','samples','home'].find(id=>$('#'+id).getBoundingClientRect().top<150)||'home',offset=$('#'+anchor).getBoundingClientRect().top;zh=!zh;const url=new URL(location.href);url.search=zh?'?lang=zh':'';if(location.protocol!=='file:')history.replaceState(null,'',url);draw();window.scrollBy({top:$('#'+anchor).getBoundingClientRect().top-offset,behavior:'instant'})}
