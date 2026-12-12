@@ -46,14 +46,15 @@ const applications=zh?[
 const usesIcons=['M4 7h16v13H4zM12 3v4M8 12v2m8-2v2M1 11v5m22-5v5','M3 13l6 6L21 5M3 5h6M21 19h-6','M2 6h5m4 0h11M2 18h11m4 0h5M7 4h4v4H7zM13 16h4v4h-4z','M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5','M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2','M2 6h5l2-3h6l2 3h5v14H2zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0']
 $('#site').innerHTML=`<header><div class="wrap flex">${logo}<nav><a href="#home">${t('Overview','概览')}</a><a href="#samples">${samples}</a><a href="#uses">${uses}</a></nav>
 <div class="tools"><button onclick="switchLang()">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3')} ${t('中文','English')}</button></div></div></header>
-<div id="home" class="hero"><div class="wrap">
+<div id="home" class="hero">
+<img class="hero-art" fetchpriority="high" src="media/garment.webp" alt="${t('Two robotic arms lifting a cotton T-shirt by its shoulders','双机械臂夹住棉质 T 恤的肩部并提起衣物')}">
+<span class="art-note">${t('AI-generated illustration','AI 生成示意图')}</span>
+<div class="wrap">
 <div class="copy"><div class="eyebrow">${t('Robotics  /  Embodied AI','机器人  /  具身智能')}</div>
 <h1>SimReady<br><span>${t('Assets','仿真资产')}</span></h1>
 <p>${t('Explore USD assets for robotic manipulation. See how hinges move, fabrics fold and packaging deforms under pressure.','面向机器人操作的 USD 仿真资产。观察铰链开合、织物折叠与包装受压时的形变。')}</p>
 <div class="actions"><a href="#samples" class="btn">${t('Explore assets','浏览资产')}${arrow}</a><button class="watch" onclick="show(3,0)">${play}${t('Watch cloth simulation','观看织物仿真')}</button></div></div>
-<figure class="demo">
-<div class="cinema"><img fetchpriority="high" src="media/garment.webp" alt="${t('Two robotic arms lifting a cotton T-shirt by its shoulders','双机械臂夹住棉质 T 恤的肩部并提起衣物')}"></div>
-<figcaption><span>${t('Dual-arm garment manipulation','双臂协同抓取衣物')}</span><span>${t('AI-generated illustration','AI 生成示意图')}</span></figcaption></figure>
+
 </div></div>
 <main><section id="samples" class="wrap"><div class="flex heading"><div><div class="eyebrow">${t('Asset demos','资产演示')}</div><h2>${t('Assets in motion','仿真样例')}</h2></div><div class="tabs" id="filters"></div></div><div id="list"></div></section>
 <section id="uses"><div class="wrap"><div class="eyebrow">${uses}</div><h2>${t('Robotics workflows','机器人仿真应用')}</h2>

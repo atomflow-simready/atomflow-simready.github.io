@@ -87,7 +87,7 @@ header .wrap{height:62px}.brand{width:123px}nav{display:none}header .tools{borde
 .hero .wrap{align-items:flex-start;min-height:0;padding-bottom:66vw}.copy{padding:35px 0 0;width:100%}
 
 .hero:before{display:none}.hero:after{mask-image:linear-gradient(#000,transparent 60%)}
-h1{font-size:clamp(49px,11vw,74px);margin:16px 0}h1 br{display:none}h1 span:before{content:' '}.copy p{font-size:15px;width:100%}.actions{margin-top:20px}.credit{font-size:9px;bottom:10px}
+h1{font-size:clamp(49px,11vw,74px);margin:16px 0}h1 br{display:none}h1 span:before{content:' '}.copy p{font-size:15px;width:100%}.actions{margin-top:20px}
 section{padding:38px 0}.grid,.sample{grid-template-columns:1fr}.sample{gap:12px}.sample>div{margin-bottom:6px}.grid article{padding:23px}
 .tabs button{font-size:13px;padding:7px 10px}#list{margin-top:20px}dialog{padding:12px}dialog h3{font-size:18px}dialog .tools{font-size:13px;gap:5px}.heading{gap:14px}#frames{gap:4px}#frames span{font-size:10px}
 }
@@ -97,18 +97,22 @@ h1 span{white-space:nowrap}
 
 
 .hero:before{background:radial-gradient(ellipse at 35% 120%,#153a86,transparent 45%)}
-@media(max-width:760px){.hero:before{display:none}h1 br{display:block}h1 span:before{content:none}.hero .wrap{padding-bottom:72vw}.credit{font-size:9px}}
+@media(max-width:760px){.hero:before{display:none}h1 br{display:block}h1 span:before{content:none}.hero .wrap{padding-bottom:72vw}}
 
-.hero .wrap{display:grid;grid-template-columns:39% 57%;gap:4%;padding:52px 0}
-.copy{width:100%;padding:0}
+.hero .wrap{padding:54px 0}
+.hero-art{position:absolute;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:center 37%;mask-image:linear-gradient(90deg,transparent 0%,#0002 8%,#000d 26%,black 38%)}
+.art-note{position:absolute;right:2%;bottom:14px;color:#f3f7ffcc;font-size:11px;letter-spacing:.02em;text-shadow:0 1px 4px #000;z-index:2}
+.hero:after{z-index:0}
+@media(min-width:1900px){.hero-art{width:calc(50% + 245px);object-position:center 32%}}
+.copy{width:43%;padding:0}
 .copy p{width:100%;max-width:430px}
 h1{font-size:clamp(54px,6vw,95px)}
-.demo{margin:0;min-width:0;position:relative}
-.cinema{position:relative;border-radius:24px;overflow:hidden;border:1px solid #ffffff35;box-shadow:0 20px 64px #0004;background:#111a2a}
-.cinema img{display:block;width:100%;height:auto}
-figcaption{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;color:#b4c2dd;font-size:12px;padding:14px 4px 0}
-figcaption span:first-child{color:#eff5ff;font-weight:500;font-size:13px}
-figcaption span:first-child:before{content:"";display:inline-block;width:7px;height:7px;background:#75afff;border-radius:50%;margin-right:9px;box-shadow:0 0 12px #338aff}
+
+
+
+
+
+
 .actions{flex-wrap:wrap;gap:14px 20px;font-size:14px}
 .btn,.tabs,.tabs button,select,.watch{border-radius:999px}
 .btn,.tabs button,.thumb i,.watch{transition:background .2s,color .2s,box-shadow .2s,transform .2s}
@@ -125,6 +129,6 @@ figcaption span:first-child:before{content:"";display:inline-block;width:7px;hei
 dialog,.grid{border-radius:22px}
 dialog .tabs button:not([aria-pressed=true]):hover{background:#334663;color:white}
 select{padding:8px 12px}
-@media(max-width:1100px){.actions{font-size:13px;gap:14px}.btn{padding:12px 16px;gap:8px}.watch{gap:6px}.hero .wrap{grid-template-columns:42% 55%;gap:3%}}
-@media(max-width:900px){.hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:36px 0}.copy p{max-width:560px}.copy h1 br{display:none}.copy h1 span:before{content:" "}.copy h1{font-size:clamp(36px,9vw,66px)}.cinema{border-radius:18px}.actions{margin-top:18px}.tabs button{padding:8px 12px;font-size:13px}figcaption{padding-top:10px;font-size:11px}figcaption span:first-child{font-size:12px}}
+@media(max-width:1100px){.actions{font-size:13px;gap:14px}.btn{padding:12px 16px;gap:8px}.watch{gap:6px}.copy{width:45%}.hero-art{width:59%;mask-image:linear-gradient(90deg,transparent,black 26%)}}
+@media(max-width:900px){.hero .wrap{display:block;padding:36px 0 58vw;min-height:0}.copy{width:100%}.hero-art{inset:auto 0 0;width:100%;height:56.25vw;mask-image:linear-gradient(transparent,black 23%)}.art-note{right:14px;bottom:8px;font-size:10px}.copy p{max-width:560px}.copy h1 br{display:none}.copy h1 span:before{content:" "}.copy h1{font-size:clamp(36px,9vw,66px)}.actions{margin-top:18px}.tabs button{padding:8px 12px;font-size:13px}}
 @media(max-width:370px){.tabs button{padding:7px 8px}.actions{font-size:12px;gap:10px}.btn{padding:11px 13px}}
